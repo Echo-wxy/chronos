@@ -1,0 +1,46 @@
+# =====================================================================
+# Chronos — Python dependencies
+# =====================================================================
+# Only the "Core" block is required to run the framework end-to-end with
+# the bundled MockLLM and the synthetic datasets. Everything below the
+# "Optional" line enables a richer experience (real LLMs, learned
+# semantic embeddings, plotting, …) but the pipeline degrades gracefully
+# without it.
+
+# --- Core (required) -------------------------------------------------
+numpy>=1.24,<2.2
+scipy>=1.10
+scikit-learn>=1.3
+networkx>=3.0
+pandas>=2.0
+
+# Control / RL environments
+gymnasium>=0.29
+
+# Causal discovery & independence testing
+causal-learn>=0.1.3.7
+
+# Configuration & CLI
+pyyaml>=6.0
+typer>=0.12
+
+# --- Optional --------------------------------------------------------
+
+# Lightweight semantic encoder for E_s. Without it, Chronos uses a
+# deterministic hash-based fallback in chronos/environment/semantic.py.
+# sentence-transformers>=2.2
+
+# GAT-based structural encoder. Without it, Chronos uses a pure-NumPy
+# attention aggregator with the same interface.
+# torch>=2.1
+# torch-geometric>=2.5
+
+# Real LLM back-ends (replace the bundled MockLLM with Claude / GPT).
+# anthropic>=0.40
+# openai>=1.40
+
+# Plotting (paper figures).
+# matplotlib>=3.7
+
+# Dev / testing.
+# pytest>=7.4

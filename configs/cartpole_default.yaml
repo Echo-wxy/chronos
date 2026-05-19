@@ -1,0 +1,19 @@
+# Default Chronos configuration for the CartPole-v1 case study (paper §5).
+# Loaded via `Chronos.from_config("configs/cartpole_default.yaml")`.
+
+embedding_dim: 128
+semantic_dim: 64
+structural_dim: 32
+n_probes: 5
+n_perturb: 3
+lam: 1.0          # Ω risk-sensitivity λ
+beta_r: 1.0       # Θ resource weight
+beta_f: 1.0       # Θ fairness weight
+
+pca:                       # Policy-Causal Agent (PCA) hyperparameters
+  causal_discovery_budget: 3   # B_c
+  experimental_budget: 5       # B_e
+  alpha_ci: 0.05               # CI test significance
+  ensemble_size: 3             # majority-voting size
+  max_iterations: 3            # PCA refinement steps
+  use_validation: true         # set false for the -Val ablation

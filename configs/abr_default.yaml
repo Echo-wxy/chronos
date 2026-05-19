@@ -1,0 +1,22 @@
+# Default Chronos configuration for the ABR streaming case study (paper §5).
+# Loaded via `Chronos.from_config("configs/abr_default.yaml")`.
+#
+# Matches Table 4 (Hyperparameters): B_c=3, B_e=5, α_CI=0.05, λ=1.0,
+# β_R=β_F=1.0, m=5 probes, d=128 fused embedding, ensemble=3, T_max=3.
+
+embedding_dim: 128
+semantic_dim: 64
+structural_dim: 32
+n_probes: 5
+n_perturb: 3
+lam: 1.0
+beta_r: 1.0
+beta_f: 1.0
+
+pca:
+  causal_discovery_budget: 3
+  experimental_budget: 5
+  alpha_ci: 0.05
+  ensemble_size: 3
+  max_iterations: 3
+  use_validation: true
